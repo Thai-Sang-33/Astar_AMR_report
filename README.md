@@ -1,1 +1,0 @@
-# Thai_Sang.github.io
