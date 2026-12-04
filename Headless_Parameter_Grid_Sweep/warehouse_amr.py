@@ -320,8 +320,8 @@ class Button:
         bg = self.color if self.active and self.active() else BTN_HOVER if self.hover else BTN
         if self.pressed:
             bg = tuple(max(0, v - 25) for v in bg)
-        pygame.draw.rect(surf, bg, self.rect, border_radius=3)
-        pygame.draw.rect(surf, BORDER, self.rect, 1, border_radius=3)
+        pygame.draw.rect(surf, bg, self.rect, border_radius=1)
+        pygame.draw.rect(surf, BORDER, self.rect, 1, border_radius=1)
         text = self.label() if callable(self.label) else self.label
         img = self.font.render(text, True, TEXT)
         surf.blit(img, img.get_rect(center=self.rect.center))
@@ -781,7 +781,7 @@ class App:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Warehouse AMR simulator with 8-direction A* and a visualizer")
-    ap.add_argument("--radius", type=int, default=3, help="sensor radius in cells (1 = the 8 neighbours)")
+    ap.add_argument("--radius", type=int, default=1, help="sensor radius in cells (1 = the 8 neighbours)")
     ap.add_argument("--max-ticks", type=int, default=0, help="stop after this many ticks (0 = no limit)")
     ap.add_argument("--cell", type=int, default=0, help="cell size in pixels (0 = fit to screen)")
     ap.add_argument("--viz", action="store_true", help="start with the A* visualization on")
