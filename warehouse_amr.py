@@ -96,8 +96,8 @@ class Sim:
     over them, and a blocked route is replanned. queue = shelves waiting, cycle = whole order (progress/repeat),
     tasks = stops of the current job (tasks[0] is the A* goal). With nothing to do the AMR stays put."""
 
-    def __init__(self, radius, max_ticks=0):
-        self.R, self.max_ticks = radius, max_ticks
+    def __init__(self, , max_ticks=0):
+        self.R, self.max_ticks = , max_ticks
         self.hidden = set(SURPRISE_OBSTACLES)
         self.known = [row[:] for row in WALLS]
         self.t, self.pos, self.carrying, self.done = 0, CHARGER.cell, False, False
@@ -320,8 +320,8 @@ class Button:
         bg = self.color if self.active and self.active() else BTN_HOVER if self.hover else BTN
         if self.pressed:
             bg = tuple(max(0, v - 25) for v in bg)
-        pygame.draw.rect(surf, bg, self.rect, border_radius=3)
-        pygame.draw.rect(surf, BORDER, self.rect, 1, border_radius=3)
+        pygame.draw.rect(surf, bg, self.rect, border_radius=1)
+        pygame.draw.rect(surf, BORDER, self.rect, 1, border_radius=1)
         text = self.label() if callable(self.label) else self.label
         img = self.font.render(text, True, TEXT)
         surf.blit(img, img.get_rect(center=self.rect.center))
