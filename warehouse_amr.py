@@ -781,7 +781,7 @@ class App:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Warehouse AMR simulator with 8-direction A* and a visualizer")
-    ap.add_argument("--radius", type=int, default=3, help="sensor radius in cells (1 = the 8 neighbours)")
+    ap.add_argument("--radius", type=int, default=1, help="sensor radius in cells (1 = the 8 neighbours)")
     ap.add_argument("--max-ticks", type=int, default=0, help="stop after this many ticks (0 = no limit)")
     ap.add_argument("--cell", type=int, default=0, help="cell size in pixels (0 = fit to screen)")
     ap.add_argument("--viz", action="store_true", help="start with the A* visualization on")
